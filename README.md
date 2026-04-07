@@ -8,7 +8,7 @@ Dự án phát triển ứng dụng di động bằng **.NET MAUI** kết hợp 
 
 ## Cấu hình Hệ thống 
 
-### 1. Database (SQL Server)
+### 1. Database (SQLite)
 - Mở file `VinhKhanhFood.API/appsettings.json`.
 - Thay đổi `Server=...` thành tên máy tính của bạn để API kết nối được DB.
 
