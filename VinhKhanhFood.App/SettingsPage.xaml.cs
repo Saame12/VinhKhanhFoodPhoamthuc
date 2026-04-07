@@ -63,12 +63,4 @@ public partial class SettingsPage : ContentPage
     // ==========================================
     // LOGIC: APP PREFERENCES
     // ==========================================
-
-    private void OnThemeSwitchToggled(object sender, ToggledEventArgs e)
-    {
-        if (e.Value)
-            BackgroundColor = Color.FromArgb("#121212");
-        else
-            BackgroundColor = Color.FromArgb("#2C2C2C");
-    }
 }

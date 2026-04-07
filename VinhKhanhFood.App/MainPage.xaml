@@ -3,75 +3,111 @@
              xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
              x:Class="VinhKhanhFood.App.MainPage"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="#121212">
+             BackgroundColor="{StaticResource BackgroundPrimary}">
 
     <Grid>
-        <maps:Map x:Name="vinhKhanhMap" IsShowingUser="True" MapType="Street" />
+        <maps:Map x:Name="vinhKhanhMap" IsShowingUser="False" MapType="Street" />
 
-        <VerticalStackLayout VerticalOptions="Start" Padding="0,50,0,0" InputTransparent="True">
-            <Border BackgroundColor="#CC121212" StrokeShape="RoundRectangle 12" StrokeThickness="0" Margin="20,0,20,10" Padding="15,10">
-                <HorizontalStackLayout>
-                    <Label Text="Discover " FontSize="26" FontAttributes="Bold" TextColor="White" />
-                    <Label Text="Vinh Khanh" FontSize="26" FontAttributes="Bold" TextColor="#D32F2F" />
-                </HorizontalStackLayout>
+        <!-- Location Control (Bottom Right) -->
+        <Button x:Name="LocationButton"
+                VerticalOptions="End"
+                HorizontalOptions="End"
+                Margin="0,0,16,120"
+                Text="📍"
+                FontSize="18"
+                TextColor="White"
+                BackgroundColor="{StaticResource Primary}"
+                CornerRadius="24"
+                WidthRequest="48"
+                HeightRequest="48"
+                Padding="0"
+                Shadow="Offset: 0, 2, Blur: 8, Color: #00000040"
+                Clicked="OnCurrentLocationClicked" />
+
+        <!-- Top Header with Search -->
+        <VerticalStackLayout VerticalOptions="Start" Padding="0,40,0,0" InputTransparent="True" Spacing="0">
+            <!-- Title Section -->
+            <Border BackgroundColor="{StaticResource BackgroundSecondary}" StrokeShape="RoundRectangle 0,0,20,20" StrokeThickness="0" Margin="0" Padding="20,15,20,20">
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout>
+                        <Label Text="🍜 " FontSize="20" />
+                        <Label Text="Discover " FontSize="24" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Vinh Khanh" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                    </HorizontalStackLayout>
+                    <Label Text="Find amazing local food experiences near you" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
             </Border>
 
-            <Border StrokeShape="RoundRectangle 12" BackgroundColor="#E6212121" StrokeThickness="0" Margin="20,0,20,15" Padding="15,5" InputTransparent="False">
+            <!-- Search Bar -->
+            <Border StrokeShape="RoundRectangle 12" BackgroundColor="{StaticResource SurfaceLight}" Stroke="{StaticResource Divider}" StrokeThickness="1" Margin="15,15,15,12" Padding="12,8" InputTransparent="False">
                 <Grid ColumnDefinitions="Auto, *">
-                    <Image Source="search_icon.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"/>
-                    <Entry Grid.Column="1" Placeholder="Search places..." TextColor="White" PlaceholderColor="#888888" BackgroundColor="Transparent" Margin="10,0"/>
+                    <Label Grid.Column="0" Text="🔍" FontSize="16" VerticalOptions="Center" Margin="5,0,0,0"/>
+                    <Entry Grid.Column="1" Placeholder="Search places..." TextColor="{StaticResource TextPrimary}" PlaceholderColor="{StaticResource TextTertiary}" BackgroundColor="Transparent" Margin="8,0"/>
                 </Grid>
             </Border>
         </VerticalStackLayout>
 
+        <!-- Bottom Sheet (Food Details) -->
         <Border x:Name="FoodBottomSheet" 
-                BackgroundColor="#1E1E1E" 
-                StrokeShape="RoundRectangle 20,20,0,0" 
+                BackgroundColor="{StaticResource BackgroundPrimary}" 
+                StrokeShape="RoundRectangle 24,24,0,0" 
                 VerticalOptions="End" 
                 IsVisible="False" 
-                StrokeThickness="0">
-            <VerticalStackLayout Spacing="15" Padding="20">
+                StrokeThickness="0"
+                Shadow="Offset: 0,-5, Blur: 20, Color: #00000040">
+            <VerticalStackLayout Spacing="16" Padding="20,16">
 
-                <Border StrokeShape="RoundRectangle 3" BackgroundColor="#CCFFFFFF" WidthRequest="50" HeightRequest="6" HorizontalOptions="Center" StrokeThickness="0"/>
+                <!-- Drag Handle -->
+                <Border StrokeShape="RoundRectangle 2" BackgroundColor="{StaticResource Gray400}" WidthRequest="40" HeightRequest="4" HorizontalOptions="Center" StrokeThickness="0"/>
 
-                <Grid ColumnDefinitions="Auto, *">
-                    <Border Grid.Column="0" StrokeShape="RoundRectangle 12" StrokeThickness="0" WidthRequest="100" HeightRequest="100">
+                <!-- Content Grid -->
+                <Grid ColumnDefinitions="110, *" ColumnSpacing="12">
+                    <!-- Image -->
+                    <Border Grid.Column="0" StrokeShape="RoundRectangle 12" StrokeThickness="0" WidthRequest="110" HeightRequest="110" Shadow="Offset: 0, 4, Blur: 8, Color: #00000030">
                         <Image Source="{Binding ImageUrl}" Aspect="AspectFill"/>
                     </Border>
 
-                    <Button Text="✕"
-                            Grid.Column="1"
+                    <!-- Info Section -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                        <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+
+                        <!-- Rating -->
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="⭐" FontSize="13" />
+                            <Label Text="4.8" TextColor="{StaticResource Primary}" FontSize="13" FontAttributes="Bold"/>
+                            <Label Text="•" TextColor="{StaticResource TextTertiary}" />
+                            <Label Text="150m away" TextColor="{StaticResource TextSecondary}" FontSize="12" />
+                        </HorizontalStackLayout>
+
+                        <!-- Description -->
+                        <Label Text="{Binding Description}" TextColor="{StaticResource TextSecondary}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation" Margin="0,4,0,0"/>
+                    </VerticalStackLayout>
+
+                    <!-- Close Button -->
+                    <Button Grid.Column="1"
+                            Text="✕"
                             HorizontalOptions="End"
                             VerticalOptions="Start"
                             WidthRequest="32"
                             HeightRequest="32"
                             CornerRadius="16"
                             Padding="0"
-                            FontSize="15"
+                            FontSize="14"
                             FontAttributes="Bold"
-                            TextColor="#AAAAAA"
-                            BackgroundColor="#2C2C2C"
+                            TextColor="{StaticResource TextSecondary}"
+                            BackgroundColor="{StaticResource SurfaceLight}"
                             Clicked="OnCloseBottomSheetClicked"/>
-
-                    <VerticalStackLayout Grid.Column="1" Padding="15,0,30,0" Spacing="5">
-                        <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="White" />
-                        <HorizontalStackLayout Spacing="5">
-                            <Label Text="⭐" FontSize="12" />
-                            <Label Text="4.8" TextColor="#FFC107" FontSize="13" FontAttributes="Bold" VerticalOptions="Center"/>
-                            <Label Text="•" TextColor="#AAAAAA" Margin="5,0"/>
-                            <Label Text="150m away" TextColor="#AAAAAA" FontSize="13" VerticalOptions="Center"/>
-                        </HorizontalStackLayout>
-                        <Label Text="{Binding Description}" TextColor="#AAAAAA" FontSize="14" MaxLines="2" LineBreakMode="TailTruncation" Margin="0,5,0,0"/>
-                    </VerticalStackLayout>
                 </Grid>
 
-                <Button Text="View Details" 
-                        BackgroundColor="#D32F2F" 
+                <!-- Action Button -->
+                <Button Text="📍 View Details" 
+                        BackgroundColor="{StaticResource Primary}" 
                         TextColor="White" 
-                        CornerRadius="8" 
-                        HeightRequest="50" 
+                        CornerRadius="10" 
+                        HeightRequest="48" 
                         FontAttributes="Bold" 
-                        Margin="0,10,0,0"
+                        FontSize="15"
+                        Margin="0,8,0,0"
                         Clicked="OnViewDetailsClicked"/>
             </VerticalStackLayout>
         </Border>

@@ -6,20 +6,20 @@
     xmlns:local="clr-namespace:VinhKhanhFood.App"
     Shell.FlyoutBehavior="Disabled"
     Shell.NavBarIsVisible="False"
-    TabBarBackgroundColor="#FFFFFF"
-    TabBarTitleColor="#D32F2F"
-    TabBarUnselectedColor="#999999">
+    TabBarBackgroundColor="#1A1A1A"
+    TabBarTitleColor="#C41E3A"
+    TabBarUnselectedColor="#808080">
 
     <TabBar>
-        <Tab Title="Bản Đồ" Icon="map_icon.png">
+        <Tab Title="Map" Icon="map_icon.png">
             <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
         </Tab>
 
-        <Tab Title="Khám Phá" Icon="explore_icon.png">
+        <Tab Title="Explore" Icon="explore_icon.png">
             <ShellContent ContentTemplate="{DataTemplate local:ExplorePage}" />
         </Tab>
 
-        <Tab Title="Cài Đặt" Icon="settings_icon.png">
+        <Tab Title="Settings" Icon="settings_icon.png">
             <ShellContent ContentTemplate="{DataTemplate local:SettingsPage}" />
         </Tab>
     </TabBar>

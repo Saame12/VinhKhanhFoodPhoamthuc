@@ -143,4 +143,15 @@ public partial class MainPage : ContentPage
             await Navigation.PushAsync(new DetailPage(selectedLocation));
         }
     }
+
+    // SỰ KIỆN: KHI BẤM NÚT VỊ TRÍ HIỆN TẠI
+    private async void OnCurrentLocationClicked(object sender, EventArgs e)
+    {
+        var location = await _viewModel.GetCurrentLocationAsync();
+        if (location != null)
+        {
+            vinhKhanhMap.MoveToRegion(MapSpan.FromCenterAndRadius(
+                location, Distance.FromKilometers(0.5)));
+        }
+    }
 }

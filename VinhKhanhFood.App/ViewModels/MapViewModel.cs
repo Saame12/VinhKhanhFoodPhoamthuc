@@ -137,4 +137,17 @@ public class MapViewModel
     {
         _speechCts?.Cancel();
     }
+
+    public async Task<Location> GetCurrentLocationAsync()
+    {
+        try
+        {
+            var location = await Geolocation.Default.GetLocationAsync();
+            return location;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 }

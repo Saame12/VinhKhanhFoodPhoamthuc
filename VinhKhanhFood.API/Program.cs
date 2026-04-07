@@ -14,7 +14,7 @@ builder.Services.AddCors(options =>
 
 // Đăng ký dịch vụ Database sử dụng Connection String từ file appsettings.json
 builder.Services.AddDbContext<VinhKhanhFood.API.Data.AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
