@@ -3211,23 +3211,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\VICTUS\\.nuget\\packages\\": {},
+    "C:\\Users\\sangl\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\HK2NAM3\\c#\\VinhKhanhFoodPhoamthuc-alo\\VinhKhanhFood.API\\VinhKhanhFood.API.csproj",
+      "projectUniqueName": "C:\\Users\\sangl\\source\\repos\\VinhKhanhFoodPhoamthuc\\VinhKhanhFood.API\\VinhKhanhFood.API.csproj",
       "projectName": "VinhKhanhFood.API",
-      "projectPath": "D:\\HK2NAM3\\c#\\VinhKhanhFoodPhoamthuc-alo\\VinhKhanhFood.API\\VinhKhanhFood.API.csproj",
-      "packagesPath": "C:\\Users\\VICTUS\\.nuget\\packages\\",
-      "outputPath": "D:\\HK2NAM3\\c#\\VinhKhanhFoodPhoamthuc-alo\\VinhKhanhFood.API\\obj\\",
+      "projectPath": "C:\\Users\\sangl\\source\\repos\\VinhKhanhFoodPhoamthuc\\VinhKhanhFood.API\\VinhKhanhFood.API.csproj",
+      "packagesPath": "C:\\Users\\sangl\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\sangl\\source\\repos\\VinhKhanhFoodPhoamthuc\\VinhKhanhFood.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\VICTUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\sangl\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3297,24 +3297,6 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[9.0.14, 9.0.14]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Host.win-x64",
-            "version": "[9.0.14, 9.0.14]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Ref",
-            "version": "[9.0.14, 9.0.14]"
-          },
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[9.0.14, 9.0.14]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
