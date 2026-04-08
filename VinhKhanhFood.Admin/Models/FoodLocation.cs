@@ -9,9 +9,15 @@
         public string? Description { get; set; }
         public string? AudioUrl { get; set; }
 
-        // Tiếng Anh (Mở rộng cho đa ngôn ngữ)
+        // --- TIẾNG ANH ---
         public string? Name_EN { get; set; }
         public string? Description_EN { get; set; }
+        public string? AudioUrl_EN { get; set; } 
+
+        // --- TIẾNG TRUNG ---
+        public string? Name_ZH { get; set; }
+        public string? Description_ZH { get; set; }
+        public string? AudioUrl_ZH { get; set; }
 
         // Các thông số kỹ thuật dùng chung
         public double Latitude { get; set; }
@@ -20,5 +26,8 @@
 
         // Thông tin quản lý (Phân quyền Vendor)
         public int? OwnerId { get; set; }
+        // Cập nhật logic thuộc tính thông minh hỗ trợ 3 ngôn ngữ
+        
     }
+
 }

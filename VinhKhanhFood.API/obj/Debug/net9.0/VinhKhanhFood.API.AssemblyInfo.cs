@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VinhKhanhFood.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a1fdd1bda511334145880330f36a7957b300181c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f476ef1eef12ffd4d5c5622eaac185638b5a3858")]
 [assembly: System.Reflection.AssemblyProductAttribute("VinhKhanhFood.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VinhKhanhFood.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

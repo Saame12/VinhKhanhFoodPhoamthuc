@@ -26,6 +26,10 @@ public partial class MainPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        // Subscribe vào event LanguageChanged
+        Services.LocalizationService.LanguageChanged += OnLanguageChanged;
+
         if (_viewModel != null)
         {
             await _viewModel.InitializeAsync();
@@ -35,8 +39,22 @@ public partial class MainPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+
+        // Unsubscribe từ event
+        Services.LocalizationService.LanguageChanged -= OnLanguageChanged;
+
         // Ra lệnh cho ViewModel ngừng theo dõi GPS
         _viewModel.StopTracking();
+    }
+
+    private void OnLanguageChanged(object? sender, Services.LanguageChangedEventArgs e)
+    {
+        // Cập nhật UI khi ngôn ngữ thay đổi
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            // Redraw UI elements with new language
+            // Các thành phần được binding sẽ tự động cập nhật nếu sử dụng XAML binding
+        });
     }
 
     /// <summary>

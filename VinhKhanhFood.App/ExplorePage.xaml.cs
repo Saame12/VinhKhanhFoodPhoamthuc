@@ -17,7 +17,33 @@ public partial class ExplorePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        // Subscribe vào event LanguageChanged
+        Services.LocalizationService.LanguageChanged += OnLanguageChanged;
+
         await _viewModel.LoadLocationsAsync();
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        // Unsubscribe từ event
+        Services.LocalizationService.LanguageChanged -= OnLanguageChanged;
+    }
+
+    private void OnLanguageChanged(object? sender, Services.LanguageChangedEventArgs e)
+    {
+        // Cập nhật UI khi ngôn ngữ thay đổi
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            // Cập nhật tiêu đề trang khi đổi ngôn ngữ
+            Title = Services.LocalizationService.GetString("Explore");
+            // Làm mới danh sách để DisplayName và DisplayDescription cập nhật theo ngôn ngữ mới
+            var tempLocations = _viewModel.Locations.ToList();
+            _viewModel.Locations.Clear();
+            foreach (var item in tempLocations) _viewModel.Locations.Add(item);
+        });
     }
 
     // Xử lý khi người dùng bấm vào một quán ốc trong danh sách
